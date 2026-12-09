@@ -36,6 +36,24 @@
             background_color: (0.55, 0.88, 1, 1)
             on_press: root.go_game()
 
+        Button:
+            text: "settings"
+            font_size: "48sp"
+            color: 1, 1, 1
+            background_normal: ''
+            background_down: ''
+            background_color: (0.55, 0.88, 1, 1)
+            on_press: root.go_settings()
+
+
+# -------------------- КЛИКАБЕЛЬНЫЙ ОБЪЕКТ -------------------
+<Planet>:
+    id: luna_btn
+    background_down: 'assets/luna.png'
+    background_normal: 'assets/luna.png'
+    size_hint: 1, 0.5
+    pos_hint: {"center_x": 0.5}
+    on_press: root.click()
 
 <ScreenGame>:
     BoxLayout:
@@ -64,9 +82,27 @@
 
             Label:
                 id: count_click_label
-                text: "clicks: 0"
+                text: "0"
                 font_size: "22sp"
                 color: 0.7, 0.9, 1
+
+            Label:
+                id: destroyed_label
+                text: "0"
+                font_size: "22sp"
+                color: 1, 0.7, 0.4
+
+            Label:
+                text: str(root.click_power)
+                font_size: "22sp"
+                color: 1, 0.7, 0.4
+
+            Label:
+                id: strenth_label
+                text: "10"
+                font_size: "22sp"
+                color: 0.5, 1, 0.8
+
 
             Label:
                 text: "gelii - 3"
@@ -77,12 +113,7 @@
             size_hint_y: 0.1
 
         # -------------------- КЛИКАБЕЛЬНЫЙ ОБЪЕКТ -------------------
-        Button:
-            background_down: 'assets/luna.png'
-            background_normal: 'assets/luna.png'
-            size_hint: 1, 0.5
-            pos_hint: {"center_x": 0.5}
-            on_press: root.click()
+        Planet:
 
         Widget:
             size_hint_y: 0.1
@@ -134,3 +165,14 @@
             background_color: 0.4, 0.6, 0.9
             background_normal: ''
             on_press: root.back()
+
+
+<ScreenSettings>:
+    BoxLayout:
+        Slider:
+            id: slider
+            min: 0
+            max: 100
+            value: 50
+        Label:
+            text: str(int(slider.value))
